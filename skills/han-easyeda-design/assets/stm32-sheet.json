@@ -1,0 +1,13 @@
+{
+  "scope": "STM32F030F4P6 TSSOP20 外接稳压电源，HSI，SWD，单页审图样例",
+  "title": "STM32F030F4P6    /    CORE",
+  "subtitle": "3V3 IN  J2.5    /    J3.3  VTREF ONLY    /    HSI",
+  "view": [
+    60,
+    1090,
+    150,
+    735
+  ],
+  "step": 5,
+  "gap": 20
+}

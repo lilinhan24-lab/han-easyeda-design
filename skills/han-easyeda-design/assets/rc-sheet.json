@@ -1,0 +1,43 @@
+{
+  "scope": "RC 低通单页演示，高阻负载，元件值与电气预算为试算",
+  "title": "RC LOW PASS",
+  "subtitle": "VIN  /  3.3 V STEP",
+  "view": [
+    150,
+    950,
+    255,
+    605
+  ],
+  "step": 5,
+  "gap": 20,
+  "direct": [
+    "VIN",
+    "VOUT"
+  ],
+  "groups": [
+    {
+      "title": "INPUT",
+      "kind": "io",
+      "refs": [
+        "J1"
+      ],
+      "mirror": true
+    },
+    {
+      "title": "RC NETWORK",
+      "kind": "filter",
+      "refs": [
+        "R1",
+        "C1"
+      ],
+      "left": "VIN"
+    },
+    {
+      "title": "OUTPUT",
+      "kind": "io",
+      "refs": [
+        "J2"
+      ]
+    }
+  ]
+}

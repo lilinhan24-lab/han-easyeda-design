@@ -1,0 +1,1484 @@
+{
+  "scope": "HAN STM32F030F4P6 | regulated external 3.3 V / HSI / SWD | 2L prototype review",
+  "parts": [
+    {
+      "ref": "U1",
+      "code": "C32908",
+      "mpn": "STM32F030F4P6",
+      "footprint": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+      "device": "23655dcf7188417a950967881a396310",
+      "x": 480,
+      "y": 550,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "ref": "J1",
+      "code": "C124372",
+      "mpn": "B-2100S10P-A110",
+      "footprint": "HDR-TH_10P-P2.54-V-M-1",
+      "device": "a278066008c1407493a08a0d24cc0a0d",
+      "x": 145,
+      "y": 550,
+      "rotation": 0,
+      "mirror": true
+    },
+    {
+      "ref": "J2",
+      "code": "C124372",
+      "mpn": "B-2100S10P-A110",
+      "footprint": "HDR-TH_10P-P2.54-V-M-1",
+      "device": "a278066008c1407493a08a0d24cc0a0d",
+      "x": 790,
+      "y": 550,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "ref": "J3",
+      "code": "C124379",
+      "mpn": "B-2100S05P-A110",
+      "footprint": "HDR-TH_5P-P2.54-V-M",
+      "device": "c8ade3d632234d6d8115ad343498eb8e",
+      "x": 1000,
+      "y": 550,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "ref": "C1",
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "footprint": "C0603",
+      "device": "96b39256cc3f4d80bd3b503deb4f3328",
+      "x": 175,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "C2",
+      "code": "C19666",
+      "mpn": "CL10A475KO8NNNC",
+      "footprint": "C0603",
+      "device": "9d6a8d9b94504b8e8615128aa8b87628",
+      "x": 265,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "C3",
+      "code": "C57112",
+      "mpn": "0603B103K500NT",
+      "footprint": "C0603",
+      "device": "ba0ef844dedf4abe96b23ed2bec15b20",
+      "x": 355,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "C4",
+      "code": "C15849",
+      "mpn": "CL10A105KB8NNNC",
+      "footprint": "C0603",
+      "device": "f4744ff7405a46a48e360c2c6fadeca3",
+      "x": 445,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "C5",
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "footprint": "C0603",
+      "device": "96b39256cc3f4d80bd3b503deb4f3328",
+      "x": 550,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "SW1",
+      "code": "C720478",
+      "mpn": "TS-1088-AR02516",
+      "footprint": "SW-SMD_L4.0-W2.9-LS4.8-1",
+      "device": "a4899991d12e48c181318946c027e53a",
+      "x": 620,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "R1",
+      "code": "C25804",
+      "mpn": "0603WAF1002T5E",
+      "footprint": "R0603",
+      "device": "b948db94476e4027ac8953235755ec96",
+      "x": 745,
+      "y": 320,
+      "rotation": 270,
+      "mirror": false
+    },
+    {
+      "ref": "R2",
+      "code": "C21190",
+      "mpn": "0603WAF1001T5E",
+      "footprint": "R0603",
+      "device": "18db11499a04403ba8c98e2f7a687fbc",
+      "x": 925,
+      "y": 365,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "ref": "D1",
+      "code": "C2286",
+      "mpn": "KT-0603R",
+      "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+      "device": "044668f4d8a64015bfbf32f95a0f5c4c",
+      "x": 925,
+      "y": 280,
+      "rotation": 90,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    {
+      "net": "BOOT0",
+      "points": [
+        "U1.1",
+        [
+          630,
+          560
+        ]
+      ]
+    },
+    {
+      "net": "NRST",
+      "points": [
+        "U1.4",
+        [
+          630,
+          540
+        ]
+      ]
+    },
+    {
+      "net": "PA0",
+      "points": [
+        "U1.6",
+        [
+          330,
+          620
+        ]
+      ]
+    },
+    {
+      "net": "PA1",
+      "points": [
+        "U1.7",
+        [
+          330,
+          610
+        ]
+      ]
+    },
+    {
+      "net": "PA2",
+      "points": [
+        "U1.8",
+        [
+          330,
+          600
+        ]
+      ]
+    },
+    {
+      "net": "PA3",
+      "points": [
+        "U1.9",
+        [
+          330,
+          590
+        ]
+      ]
+    },
+    {
+      "net": "PA4",
+      "points": [
+        "U1.10",
+        [
+          330,
+          580
+        ]
+      ]
+    },
+    {
+      "net": "PA5",
+      "points": [
+        "U1.11",
+        [
+          330,
+          570
+        ]
+      ]
+    },
+    {
+      "net": "PA6",
+      "points": [
+        "U1.12",
+        [
+          330,
+          560
+        ]
+      ]
+    },
+    {
+      "net": "PA7",
+      "points": [
+        "U1.13",
+        [
+          330,
+          550
+        ]
+      ]
+    },
+    {
+      "net": "PA9",
+      "points": [
+        "U1.17",
+        [
+          330,
+          540
+        ]
+      ]
+    },
+    {
+      "net": "PA10",
+      "points": [
+        "U1.18",
+        [
+          330,
+          530
+        ]
+      ]
+    },
+    {
+      "net": "SWDIO",
+      "points": [
+        "U1.19",
+        [
+          330,
+          520
+        ]
+      ]
+    },
+    {
+      "net": "SWCLK",
+      "points": [
+        "U1.20",
+        [
+          330,
+          510
+        ]
+      ]
+    },
+    {
+      "net": "PB1",
+      "points": [
+        "U1.14",
+        [
+          630,
+          620
+        ]
+      ]
+    },
+    {
+      "net": "PF0",
+      "points": [
+        "U1.2",
+        [
+          630,
+          600
+        ]
+      ]
+    },
+    {
+      "net": "PF1",
+      "points": [
+        "U1.3",
+        [
+          630,
+          590
+        ]
+      ]
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "U1.16",
+        [
+          380,
+          490
+        ],
+        [
+          330,
+          490
+        ]
+      ]
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "U1.5",
+        [
+          380,
+          480
+        ],
+        [
+          380,
+          490
+        ]
+      ],
+      "branch": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "U1.15",
+        [
+          630,
+          490
+        ]
+      ]
+    },
+    {
+      "net": "BOOT0",
+      "points": [
+        "J1.1",
+        [
+          235,
+          595
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "SWCLK",
+      "points": [
+        "J2.1",
+        [
+          700,
+          595
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PF0",
+      "points": [
+        "J1.2",
+        [
+          235,
+          585
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "SWDIO",
+      "points": [
+        "J2.2",
+        [
+          700,
+          585
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PF1",
+      "points": [
+        "J1.3",
+        [
+          235,
+          575
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA10",
+      "points": [
+        "J2.3",
+        [
+          700,
+          575
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "NRST",
+      "points": [
+        "J1.4",
+        [
+          235,
+          565
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA9",
+      "points": [
+        "J2.4",
+        [
+          700,
+          565
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "J1.5",
+        [
+          235,
+          555
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "J2.5",
+        [
+          700,
+          555
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA0",
+      "points": [
+        "J1.6",
+        [
+          235,
+          545
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "J2.6",
+        [
+          700,
+          545
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA1",
+      "points": [
+        "J1.7",
+        [
+          235,
+          535
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PB1",
+      "points": [
+        "J2.7",
+        [
+          700,
+          535
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA2",
+      "points": [
+        "J1.8",
+        [
+          235,
+          525
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA7",
+      "points": [
+        "J2.8",
+        [
+          700,
+          525
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA3",
+      "points": [
+        "J1.9",
+        [
+          235,
+          515
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA6",
+      "points": [
+        "J2.9",
+        [
+          700,
+          515
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA4",
+      "points": [
+        "J1.10",
+        [
+          235,
+          505
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "PA5",
+      "points": [
+        "J2.10",
+        [
+          700,
+          505
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "NRST",
+      "points": [
+        "J3.1",
+        [
+          905,
+          570
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "J3.2",
+        [
+          905,
+          560
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "J3.3",
+        [
+          905,
+          550
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "SWDIO",
+      "points": [
+        "J3.4",
+        [
+          905,
+          540
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "SWCLK",
+      "points": [
+        "J3.5",
+        [
+          905,
+          530
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "C1.1",
+        [
+          175,
+          380
+        ],
+        [
+          265,
+          380
+        ],
+        [
+          355,
+          380
+        ],
+        [
+          445,
+          380
+        ],
+        "C4.1"
+      ],
+      "label": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "C2.1",
+        [
+          265,
+          380
+        ]
+      ],
+      "branch": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "C3.1",
+        [
+          355,
+          380
+        ]
+      ],
+      "branch": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "C1.2",
+        [
+          175,
+          260
+        ],
+        [
+          265,
+          260
+        ],
+        [
+          355,
+          260
+        ],
+        [
+          445,
+          260
+        ],
+        "C4.2"
+      ],
+      "label": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "C2.2",
+        [
+          265,
+          260
+        ]
+      ],
+      "branch": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "C3.2",
+        [
+          355,
+          260
+        ]
+      ],
+      "branch": true
+    },
+    {
+      "net": "NRST",
+      "points": [
+        "C5.1",
+        [
+          550,
+          380
+        ],
+        [
+          620,
+          380
+        ],
+        "SW1.1"
+      ],
+      "label": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "C5.2",
+        [
+          550,
+          260
+        ],
+        [
+          620,
+          260
+        ],
+        "SW1.2"
+      ],
+      "label": true
+    },
+    {
+      "net": "BOOT0",
+      "points": [
+        "R1.1",
+        [
+          745,
+          380
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "R1.2",
+        [
+          745,
+          260
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "3V3",
+      "points": [
+        "R2.1",
+        [
+          850,
+          365
+        ]
+      ],
+      "label": true
+    },
+    {
+      "net": "LED_A",
+      "points": [
+        "R2.2",
+        [
+          990,
+          365
+        ],
+        [
+          990,
+          315
+        ],
+        [
+          925,
+          315
+        ],
+        "D1.1"
+      ]
+    },
+    {
+      "net": "GND",
+      "points": [
+        "D1.2",
+        [
+          925,
+          235
+        ]
+      ],
+      "label": true
+    }
+  ],
+  "view": [
+    60,
+    1090,
+    180,
+    715
+  ],
+  "rules": {
+    "scope": "STM32F030F4P6 TSSOP20 two inline GPIO rows, 3V3 only",
+    "source": "ST DS9773 Rev5 Fig9, AN4325 Fig1, J1.1-10 = U1.1-10, J2.1-10 = U1.20-11, J3 = NRST GND 3V3 SWDIO SWCLK",
+    "groups": {
+      "BOOT0": {
+        "required": [
+          "U1.1",
+          "J1.1",
+          "R1.1"
+        ]
+      },
+      "PF0": {
+        "required": [
+          "U1.2",
+          "J1.2"
+        ]
+      },
+      "PF1": {
+        "required": [
+          "U1.3",
+          "J1.3"
+        ]
+      },
+      "NRST": {
+        "required": [
+          "U1.4",
+          "J1.4",
+          "J3.1",
+          "C5.1",
+          "SW1.1"
+        ]
+      },
+      "3V3": {
+        "required": [
+          "U1.5",
+          "J1.5",
+          "U1.16",
+          "J2.5",
+          "J3.3",
+          "C1.1",
+          "C2.1",
+          "C3.1",
+          "C4.1",
+          "R2.1"
+        ]
+      },
+      "PA0": {
+        "required": [
+          "U1.6",
+          "J1.6"
+        ]
+      },
+      "PA1": {
+        "required": [
+          "U1.7",
+          "J1.7"
+        ]
+      },
+      "PA2": {
+        "required": [
+          "U1.8",
+          "J1.8"
+        ]
+      },
+      "PA3": {
+        "required": [
+          "U1.9",
+          "J1.9"
+        ]
+      },
+      "PA4": {
+        "required": [
+          "U1.10",
+          "J1.10"
+        ]
+      },
+      "PA5": {
+        "required": [
+          "U1.11",
+          "J2.10"
+        ]
+      },
+      "PA6": {
+        "required": [
+          "U1.12",
+          "J2.9"
+        ]
+      },
+      "PA7": {
+        "required": [
+          "U1.13",
+          "J2.8"
+        ]
+      },
+      "PB1": {
+        "required": [
+          "U1.14",
+          "J2.7"
+        ]
+      },
+      "GND": {
+        "required": [
+          "U1.15",
+          "J2.6",
+          "J3.2",
+          "C1.2",
+          "C2.2",
+          "C3.2",
+          "C4.2",
+          "C5.2",
+          "R1.2",
+          "D1.2",
+          "SW1.2"
+        ]
+      },
+      "PA9": {
+        "required": [
+          "U1.17",
+          "J2.4"
+        ]
+      },
+      "PA10": {
+        "required": [
+          "U1.18",
+          "J2.3"
+        ]
+      },
+      "SWDIO": {
+        "required": [
+          "U1.19",
+          "J2.2",
+          "J3.4"
+        ]
+      },
+      "SWCLK": {
+        "required": [
+          "U1.20",
+          "J2.1",
+          "J3.5"
+        ]
+      },
+      "LED_A": {
+        "required": [
+          "R2.2",
+          "D1.1"
+        ]
+      }
+    },
+    "parts": {
+      "U1": {
+        "Supplier Part": "C32908"
+      },
+      "J1": {
+        "Supplier Part": "C124372"
+      },
+      "J2": {
+        "Supplier Part": "C124372"
+      },
+      "J3": {
+        "Supplier Part": "C124379"
+      },
+      "C1": {
+        "Supplier Part": "C14663",
+        "Value": "100nF"
+      },
+      "C2": {
+        "Supplier Part": "C19666",
+        "Value": "4.7uF"
+      },
+      "C3": {
+        "Supplier Part": "C57112",
+        "Value": "10nF"
+      },
+      "C4": {
+        "Supplier Part": "C15849",
+        "Value": "1uF"
+      },
+      "C5": {
+        "Supplier Part": "C14663",
+        "Value": "100nF"
+      },
+      "SW1": {
+        "Supplier Part": "C720478"
+      },
+      "R1": {
+        "Supplier Part": "C25804",
+        "Value": "10kΩ"
+      },
+      "R2": {
+        "Supplier Part": "C21190",
+        "Value": "1kΩ"
+      },
+      "D1": {
+        "Supplier Part": "C2286"
+      }
+    }
+  },
+  "pcb": {
+    "layers": 2,
+    "outline": [
+      [
+        0,
+        0
+      ],
+      [
+        1100,
+        0
+      ],
+      [
+        1100,
+        1550
+      ],
+      [
+        0,
+        1550
+      ]
+    ],
+    "outlineWidth": 8,
+    "placements": {},
+    "routes": [],
+    "vias": [],
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 1,
+        "polygon": [
+          [
+            -255,
+            1635
+          ],
+          [
+            1245,
+            1635
+          ],
+          [
+            1245,
+            -415
+          ],
+          [
+            -255,
+            -415
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 2,
+        "polygon": [
+          [
+            -190,
+            1725
+          ],
+          [
+            1280,
+            1725
+          ],
+          [
+            1280,
+            -380
+          ],
+          [
+            -190,
+            -380
+          ]
+        ]
+      }
+    ],
+    "labels": [
+      {
+        "x": 54,
+        "y": 1150,
+        "text": "BT0",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 1150,
+        "text": "CLK",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 1050,
+        "text": "F0",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 1050,
+        "text": "DIO",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 950,
+        "text": "F1",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 950,
+        "text": "A10",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 850,
+        "text": "RST",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 850,
+        "text": "A9",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 750,
+        "text": "3V3",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 750,
+        "text": "3V3",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 650,
+        "text": "A0",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 650,
+        "text": "GND",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 550,
+        "text": "A1",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 550,
+        "text": "B1",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 450,
+        "text": "A2",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 450,
+        "text": "A7",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 350,
+        "text": "A3",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 350,
+        "text": "A6",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 54,
+        "y": 250,
+        "text": "A4",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 1046,
+        "y": 250,
+        "text": "A5",
+        "size": 30,
+        "stroke": 5
+      },
+      {
+        "x": 350,
+        "y": 1480,
+        "text": "RST",
+        "size": 32,
+        "stroke": 5
+      },
+      {
+        "x": 450,
+        "y": 1480,
+        "text": "GND",
+        "size": 32,
+        "stroke": 5
+      },
+      {
+        "x": 550,
+        "y": 1480,
+        "text": "3V3",
+        "size": 32,
+        "stroke": 5
+      },
+      {
+        "x": 650,
+        "y": 1480,
+        "text": "DIO",
+        "size": 32,
+        "stroke": 5
+      },
+      {
+        "x": 750,
+        "y": 1480,
+        "text": "CLK",
+        "size": 32,
+        "stroke": 5
+      },
+      {
+        "x": 550,
+        "y": 166,
+        "text": "HAN  /  CORE 01  /  REV A",
+        "size": 32,
+        "stroke": 5
+      },
+      {
+        "x": 114,
+        "y": 1380,
+        "text": "SWD",
+        "size": 36,
+        "stroke": 6
+      },
+      {
+        "x": 956,
+        "y": 1380,
+        "text": "3V3 ONLY",
+        "size": 32,
+        "stroke": 6
+      },
+      {
+        "text": "STM32F030F4P6",
+        "x": 550,
+        "y": 281,
+        "size": 57,
+        "stroke": 9
+      },
+      {
+        "text": "RESET",
+        "x": 365,
+        "y": 1245,
+        "size": 34,
+        "stroke": 6
+      },
+      {
+        "text": "PWR",
+        "x": 780,
+        "y": 1245,
+        "size": 34,
+        "stroke": 6
+      }
+    ],
+    "designators": {
+      "J1": {
+        "x": 150,
+        "y": 1245,
+        "size": 32,
+        "stroke": 5
+      },
+      "J2": {
+        "x": 950,
+        "y": 1245,
+        "size": 32,
+        "stroke": 5
+      },
+      "J3": {
+        "x": 225,
+        "y": 1380,
+        "size": 32,
+        "stroke": 5
+      },
+      "C1": {
+        "x": 755,
+        "y": 819,
+        "size": 32,
+        "stroke": 5
+      },
+      "C3": {
+        "x": 320,
+        "y": 819,
+        "size": 32,
+        "stroke": 5
+      },
+      "C5": {
+        "x": 335,
+        "y": 910,
+        "size": 32,
+        "stroke": 5
+      },
+      "R1": {
+        "x": 551,
+        "y": 993,
+        "size": 32,
+        "stroke": 5
+      },
+      "C2": {
+        "x": 643,
+        "y": 970,
+        "size": 32,
+        "stroke": 5
+      },
+      "D1": {
+        "x": 780,
+        "y": 1182,
+        "size": 32,
+        "stroke": 5
+      },
+      "R2": {
+        "x": 836,
+        "y": 995,
+        "size": 32,
+        "stroke": 5
+      },
+      "C4": {
+        "x": 363,
+        "y": 500,
+        "size": 32,
+        "stroke": 5
+      },
+      "U1": {
+        "x": 625,
+        "y": 500,
+        "size": 36,
+        "stroke": 6
+      },
+      "SW1": {
+        "x": 365,
+        "y": 1182,
+        "size": 32,
+        "stroke": 5
+      }
+    }
+  },
+  "notes": [
+    {
+      "x": 108,
+      "y": 685,
+      "text": "HAN    /    STM32F030F4P6      +      CORE  01",
+      "size": 15,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 710,
+      "y": 680,
+      "text": "3.3 V EXTERNAL    /    HSI    /    REV  A",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 110,
+      "y": 645,
+      "text": "01    LEFT  I/O",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 410,
+      "y": 656,
+      "text": "02    MCU",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 697,
+      "y": 645,
+      "text": "03    RIGHT  I/O",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 899,
+      "y": 645,
+      "text": "04    SWD",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 126,
+      "y": 425,
+      "text": "05    VDD   /   VDDA",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 515,
+      "y": 425,
+      "text": "06    RESET",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 710,
+      "y": 425,
+      "text": "07    BOOT",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 865,
+      "y": 425,
+      "text": "08    POWER",
+      "size": 10,
+      "bold": true,
+      "color": "#185474"
+    },
+    {
+      "x": 120,
+      "y": 213,
+      "text": "J1  1-10    U1  1-10          J2  1-10    U1  20-11          J3  PIN 3    VTREF     /     DO NOT DRIVE FROM TWO SUPPLIES",
+      "size": 9,
+      "bold": false,
+      "color": "#185474"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "source": "ST DS9773 Rev 5 Fig. 9, Tables 11 and 46. STM32F030F4P6 TSSOP20. Board and external-device budgets are design examples, not measurements. SWD mode, J1 unloaded, J2 supplies the board, J3.3 senses the rail.",
+  "requires": ["breakout_left", "controller", "supply_right", "debug", "bypass", "reset", "boot", "indicator"],
+  "reserve_ma": {"3V3": 5},
+  "min_margin_v": 0.15,
+  "blocks": [
+    {
+      "id": "left", "provides": ["breakout_left"], "refs": ["J1"],
+      "layout": [{"order":1, "title":"LEFT I/O", "kind":"io", "refs":["J1"], "mirror":true}],
+      "nets": {
+        "BOOT0":["J1.1"], "PF0":["J1.2"], "PF1":["J1.3"], "NRST":["J1.4"], "3V3":["J1.5"],
+        "PA0":["J1.6"], "PA1":["J1.7"], "PA2":["J1.8"], "PA3":["J1.9"], "PA4":["J1.10"]
+      },
+      "passive": ["3V3"],
+      "parts": {"J1":{"Supplier Part":"C124372"}}
+    },
+    {
+      "id": "stm32f030", "provides": ["controller"], "refs": ["U1"],
+      "layout": [{"order":2, "title":"MCU", "kind":"io", "refs":["U1"]}],
+      "nets": {
+        "BOOT0":["U1.1"], "PF0":["U1.2"], "PF1":["U1.3"], "NRST":["U1.4"], "3V3":["U1.5","U1.16"],
+        "PA0":["U1.6"], "PA1":["U1.7"], "PA2":["U1.8"], "PA3":["U1.9"], "PA4":["U1.10"],
+        "PA5":["U1.11"], "PA6":["U1.12"], "PA7":["U1.13"], "PB1":["U1.14"], "GND":["U1.15"],
+        "PA9":["U1.17"], "PA10":["U1.18"], "SWDIO":["U1.19"], "SWCLK":["U1.20"]
+      },
+      "loads": {"3V3":{"v":[3,3.6], "ma":25, "return_net":"GND"}},
+      "inputs": {"U1.20":{"vil_max":0.9, "vih_min":2.52, "v":[0,3.6], "return_net":"GND"}},
+      "parts": {"U1":{"Supplier Part":"C32908"}}
+    },
+    {
+      "id": "wrong_voltage", "provides": ["supply_right"], "refs": ["J2"],
+      "layout": [{"order":3, "title":"RIGHT I/O", "kind":"io", "refs":["J2"]}],
+      "nets": {
+        "SWCLK":["J2.1"], "SWDIO":["J2.2"], "PA10":["J2.3"], "PA9":["J2.4"], "3V3":["J2.5"],
+        "GND":["J2.6"], "PB1":["J2.7"], "PA7":["J2.8"], "PA6":["J2.9"], "PA5":["J2.10"]
+      },
+      "sources": {"3V3":{"v":[4.75,5.25], "ma":100, "return_net":"GND"}},
+      "high_z": ["J2.1"],
+      "parts": {"J2":{"Supplier Part":"C124372"}}
+    },
+    {
+      "id": "limited_current", "provides": ["supply_right"], "refs": ["J2"],
+      "layout": [{"order":3, "title":"RIGHT I/O", "kind":"io", "refs":["J2"]}],
+      "nets": {
+        "SWCLK":["J2.1"], "SWDIO":["J2.2"], "PA10":["J2.3"], "PA9":["J2.4"], "3V3":["J2.5"],
+        "GND":["J2.6"], "PB1":["J2.7"], "PA7":["J2.8"], "PA6":["J2.9"], "PA5":["J2.10"]
+      },
+      "sources": {"3V3":{"v":[3.2,3.4], "ma":20, "return_net":"GND"}},
+      "high_z": ["J2.1"],
+      "parts": {"J2":{"Supplier Part":"C124372"}}
+    },
+    {
+      "id": "regulated_input", "provides": ["supply_right"], "refs": ["J2"],
+      "layout": [{"order":3, "title":"RIGHT I/O", "kind":"io", "refs":["J2"]}],
+      "nets": {
+        "SWCLK":["J2.1"], "SWDIO":["J2.2"], "PA10":["J2.3"], "PA9":["J2.4"], "3V3":["J2.5"],
+        "GND":["J2.6"], "PB1":["J2.7"], "PA7":["J2.8"], "PA6":["J2.9"], "PA5":["J2.10"]
+      },
+      "sources": {"3V3":{"v":[3.2,3.4], "ma":50, "return_net":"GND"}},
+      "high_z": ["J2.1"],
+      "parts": {"J2":{"Supplier Part":"C124372"}}
+    },
+    {
+      "id": "weak_high", "provides": ["debug"], "refs": ["J3"],
+      "layout": [{"order":4, "title":"SWD", "kind":"io", "refs":["J3"]}],
+      "nets": {"NRST":["J3.1"], "GND":["J3.2"], "3V3":["J3.3"], "SWDIO":["J3.4"], "SWCLK":["J3.5"]},
+      "loads": {"3V3":{"v":[3,3.6], "ma":0.1, "return_net":"GND"}},
+      "outputs": {"J3.5":{"vol_max":0.3, "voh_min":2.4, "v":[0,3.4], "return_net":"GND"}},
+      "parts": {"J3":{"Supplier Part":"C124379"}}
+    },
+    {
+      "id": "probe", "provides": ["debug"], "refs": ["J3"],
+      "layout": [{"order":4, "title":"SWD", "kind":"io", "refs":["J3"]}],
+      "nets": {"NRST":["J3.1"], "GND":["J3.2"], "3V3":["J3.3"], "SWDIO":["J3.4"], "SWCLK":["J3.5"]},
+      "loads": {"3V3":{"v":[3,3.6], "ma":0.1, "return_net":"GND"}},
+      "outputs": {"J3.5":{"vol_max":0.3, "voh_min":2.8, "v":[0,3.4], "return_net":"GND"}},
+      "parts": {"J3":{"Supplier Part":"C124379"}}
+    },
+    {
+      "id": "local_caps", "provides": ["bypass"], "refs": ["C1","C2","C3","C4"],
+      "layout": [{"order":5, "title":"VDD", "kind":"bank", "refs":["C1","C2"], "top":"3V3"},
+                 {"order":6, "title":"VDDA", "kind":"bank", "refs":["C3","C4"], "top":"3V3"}],
+      "nets": {"3V3":["C1.1","C2.1","C3.1","C4.1"], "GND":["C1.2","C2.2","C3.2","C4.2"]},
+      "passive": ["3V3"],
+      "parts": {
+        "C1":{"Supplier Part":"C14663","Value":"100nF"}, "C2":{"Supplier Part":"C19666","Value":"4.7uF"},
+        "C3":{"Supplier Part":"C57112","Value":"10nF"}, "C4":{"Supplier Part":"C15849","Value":"1uF"}
+      }
+    },
+    {
+      "id": "manual_reset", "provides": ["reset"], "refs": ["C5","SW1"],
+      "layout": [{"order":7, "title":"RESET", "kind":"bank", "refs":["C5","SW1"], "top":"NRST"}],
+      "nets": {"NRST":["C5.1","SW1.1"], "GND":["C5.2","SW1.2"]},
+      "parts": {"C5":{"Supplier Part":"C14663","Value":"100nF"}, "SW1":{"Supplier Part":"C720478"}}
+    },
+    {
+      "id": "boot_low", "provides": ["boot"], "refs": ["R1"],
+      "layout": [{"order":8, "title":"BOOT", "kind":"bank", "refs":["R1"], "top":"BOOT0"}],
+      "nets": {"BOOT0":["R1.1"], "GND":["R1.2"]},
+      "parts": {"R1":{"Supplier Part":"C25804","Value":"10kΩ"}}
+    },
+    {
+      "id": "led", "provides": ["indicator"], "refs": ["R2","D1"],
+      "layout": [{"order":9, "title":"POWER", "kind":"chain", "refs":["R2","D1"], "top":"3V3"}],
+      "nets": {"3V3":["R2.1"], "LED_A":["R2.2","D1.1"], "GND":["D1.2"]},
+      "loads": {"3V3":{"v":[3,3.6], "ma":3.7, "return_net":"GND"}},
+      "parts": {"R2":{"Supplier Part":"C21190","Value":"1kΩ"}, "D1":{"Supplier Part":"C2286"}}
+    }
+  ]
+}

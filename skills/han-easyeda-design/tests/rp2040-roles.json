@@ -1,0 +1,207 @@
+{
+  "scope": "RP2040 Minimal R3/S1 设计角色，依据代号及检查边界见 references/role-coverage.md。验证字段列出核查方法，未验收装配与性能。",
+  "entries": [
+    {
+      "refs": ["J1"], "location": "both", "status": "recorded",
+      "role": "Micro-USB 数据和 5 V 输入",
+      "targets": "1 脚 VBUS，2/3 脚 D−/D+，4 脚 ID 明确 NC，5 脚与屏蔽脚回地",
+      "basis": "H §2.1.1、§2.4.1、图 11，S Power",
+      "layout": "核对板边、插拔方向、壳体焊脚和两线下方的地铜",
+      "verify": "结合配对面逐脚核对 J1 至 U1 和 R3/R4，确认 ID 未误接，另测 USB 通信"
+    },
+    {
+      "refs": ["U1"], "location": "both", "status": "recorded",
+      "role": "NCP1117ST33T3G 外部线性稳压器，VBUS 转 3.3 V",
+      "targets": "3 脚输入，2 脚和 4 脚散热片输出，1 脚地",
+      "basis": "H §2.1.1，N 第 9 页，S Power",
+      "layout": "散热片属输出网，兼顾铺铜散热和 C1、C4 回路",
+      "verify": "按供电和负载范围核压差、损耗与结温，再测启动、阶跃和温升"
+    },
+    {
+      "refs": ["C1"], "location": "both", "status": "recorded",
+      "role": "VBUS 入口 10 µF 储能和稳压器输入旁路",
+      "targets": "J1.1、U1.3 对 U1.1",
+      "basis": "H 图 4，N 第 9 页，S Power",
+      "layout": "缩短 U1 输入到地的旁路路径，考虑 USB 线缆阻抗",
+      "verify": "查有效容量、接入浪涌及 U1 输入端最低电压"
+    },
+    {
+      "refs": ["C4"], "location": "both", "status": "recorded",
+      "role": "U1 输出补偿与瞬态支撑，标称 10 µF",
+      "targets": "U1.2、U1.4 至地的输出网络",
+      "basis": "H 图 4，N 第 9 页和图 12、13，P 的 U1.4 输出支路",
+      "layout": "核实输出脚和返回端的完整路径，计入其余并联电容",
+      "verify": "按温度和偏压查有效容量及 ESR，区分典型与保证条件，另测稳定性"
+    },
+    {
+      "refs": ["U3"], "location": "both", "status": "recorded",
+      "role": "RP2040 主控，内部稳压供内核，连接时钟、QSPI、USB 和调试接口",
+      "targets": "19 TESTEN、57 地焊盘、23/50 DVDD、43 ADC_AVDD、44/45 VREG、46–48 USB、51–56 QSPI，各 IOVDD 与 RUN",
+      "basis": "H 图 3、5、11，S U3",
+      "layout": "优先协调裸露焊盘回地、局部去耦、晶体和总线逃线",
+      "verify": "逐域核供电与复位，再核启动、调试和接口，结合焊盘图和实际铜检查返回路径"
+    },
+    {
+      "refs": ["C8"], "location": "both", "status": "recorded",
+      "role": "片内稳压器 1.1 V 输出稳定与去耦，1 µF",
+      "targets": "U3.45 VREG_OUT 对地，向 U3.23、U3.50 供电",
+      "basis": "H §2.1.3，S 对 C8 的邻近引脚注释，P 的 +1V1 支路",
+      "layout": "按 U3.45 和相应回地组织闭合回路",
+      "verify": "核对实际端点、有效容量和 ESR，测内核电源随负载的变化"
+    },
+    {
+      "refs": ["C10"], "location": "both", "status": "recorded",
+      "role": "片内稳压器 3.3 V 输入去耦，1 µF",
+      "targets": "U3.44 VREG_IN 对地",
+      "basis": "H §2.1.3，S 对 C10 的邻近引脚注释",
+      "layout": "按 U3.44 输入和回地路径布置，勿因 U3.43 几何距离更短而改判服务对象",
+      "verify": "查有效容量、ESR 及铜上回路，测 U3.44 输入扰动"
+    },
+    {
+      "refs": ["C6", "C7"], "location": "both", "status": "recorded",
+      "role": "内核 DVDD 的 100 nF 局部去耦",
+      "targets": "原板 +1V1 走线分别从 C6.1 通往 U3.50、C7.1 通往 U3.23",
+      "basis": "H 图 5，S +1V1，P 上从 (99,93) 和 (101.5,106) mm 出发的走线",
+      "layout": "逐个保持到对应 DVDD 脚和地焊盘的局部回路",
+      "verify": "逐段核查供电走线和地铜、过孔，再按内核工况测局部纹波"
+    },
+    {
+      "refs": ["C9"], "location": "both", "status": "recorded",
+      "role": "USB_VDD 和相邻 IOVDD 共用的 100 nF 去耦，原板为给逃线留空间作了取舍",
+      "targets": "U3.48、U3.49 对地",
+      "basis": "H §2.1.2 图 5、6 明确说明两脚共用，P +3V3 分支",
+      "layout": "分别核对从电容到两个引脚的供电路径及回地",
+      "verify": "查两条局部路径和电源波动，换层数或目标负载后重评共用条件"
+    },
+    {
+      "refs": ["C12", "C13", "C14"], "location": "both", "status": "recorded",
+      "role": "3.3 V IOVDD 局部去耦，各 100 nF",
+      "targets": "原板走线依次从 C12.1 到 U3.33、C13.1 到 U3.10、C14.1 到 U3.22",
+      "basis": "H §2.1.2，S 电源分组，P 的 +3V3 走线分别到 (106,101.2)、(94,101.2)、(100.381,106) mm",
+      "layout": "逐个核电源短支路和地返回，C14 另看同节点延伸支路",
+      "verify": "实际铜上逐处量路径并核验返回连续性，按 I/O 切换工况查电源波动"
+    },
+    {
+      "refs": ["C11", "C15", "C16"], "location": "both", "status": "pending",
+      "role": "U3 周围 3.3 V 电源组的 100 nF 去耦",
+      "targets": "C11 邻近 U3.1，C15/C16 在 U3.42、43 一侧，含 IOVDD 和 ADC_AVDD",
+      "basis": "H §2.1.2、图 5，S 同网分组，P 的焊盘位置与局部走线",
+      "layout": "分别追踪同网铺铜内供电和地回路，注意 ADC 供电敏感性",
+      "verify": "对照完整填铜、地返回和原厂定位说明，确认每个引脚实际供电路径及共用关系",
+      "reason": "原理图未逐颗标明服务脚，局部走线与同网距离不足以确认三颗电容各自的服务范围"
+    },
+    {
+      "refs": ["C17"], "location": "both", "status": "pending",
+      "role": "3.3 V 轨附加 10 µF 储能，接口负载用途为推断",
+      "targets": "S 的 IOs 区域，+3V3 至地，J3.2 引出该电源",
+      "basis": "H 图 11，S IOs，P 的 C17.1 位于 (84.215,78) mm",
+      "layout": "结合 J3 外部负载路径、U1 输出网络及回流判断位置",
+      "verify": "核对负载预算、接口电源路径及远端压降，并将其计入 U1 输出并联网络",
+      "reason": "电源和容量已知，未见该电容专属负载说明，需确认接口储能与全板供电的分工"
+    },
+    {
+      "refs": ["U2"], "location": "both", "status": "recorded",
+      "role": "W25Q128JVSIQ 外部 QSPI 程序存储器",
+      "targets": "1 脚片选，6 脚时钟，2/3/5/7 数据，8 脚供电，4 脚地",
+      "basis": "H §2.2、图 7，S Flash",
+      "layout": "到 U3.51–56 的六条信号分别直连并缩短走线，控制片选支路及返回路径",
+      "verify": "逐根核对时钟、数据及片选关系，查上电状态、启动读取与目标速度下读写"
+    },
+    {
+      "refs": ["C5"], "location": "both", "status": "recorded",
+      "role": "Flash 的 100 nF 局部旁路",
+      "targets": "U2.8 的 3.3 V 对 U2.4 地",
+      "basis": "H 图 7、11，S Flash 区，P 的 U2.8 到 C5.1 走线",
+      "layout": "靠近 U2 供电脚并核对回地",
+      "verify": "查 Flash 供电铜路径并检查上电和读写瞬态"
+    },
+    {
+      "refs": ["J2"], "location": "both", "status": "recorded",
+      "role": "USB_BOOT 启动选择跳线",
+      "targets": "J2.1 至 R1.2，J2.2 至地",
+      "basis": "H §2.2，S Flash",
+      "layout": "留跳帽操作空间，避免拉长片选侧支路",
+      "verify": "核断开和短接两种配置的复位启动路径与引脚电平"
+    },
+    {
+      "refs": ["R1"], "location": "both", "status": "recorded",
+      "role": "1 kΩ 启动选择下拉支路串阻，使启动后芯片能驱动片选",
+      "targets": "U3.56、U2.1 同网至 R1.1，R1.2 经 J2 跳线选择接地",
+      "basis": "H §2.2 图 7，S Flash",
+      "layout": "靠近 Flash，限制片选线上分支的长度",
+      "verify": "核实与 U2.1 连通，结合上拉、门限及驱动能力检查启动采样和后续片选"
+    },
+    {
+      "refs": ["R2"], "location": "both", "status": "recorded",
+      "role": "Flash 片选 10 kΩ 选装上拉，原生 S1 为 DNP",
+      "targets": "U2.1、U3.56 至 +3V3，PCB 保留焊盘",
+      "basis": "H §2.2，S 的 R2 标记 dnp=yes",
+      "layout": "靠近 Flash，缩短上拉分支",
+      "verify": "核上电期间片选状态，换 Flash 后复审，另核最终装配变体、BOM 和坐标文件"
+    },
+    {
+      "refs": ["R3", "R4"], "location": "both", "status": "recorded",
+      "role": "本板 USB 两根数据线各串 27 Ω 端接",
+      "targets": "J1.3 经 R3 至 U3.47，J1.2 经 R4 至 U3.46",
+      "basis": "H §2.4.1 图 9，S 端接位置注释",
+      "layout": "按原厂要求靠近 U3，各段保持参考连续和通道对应",
+      "verify": "核四组必连禁连、两侧有无额外端点及阻值料号，另查阻抗和通信"
+    },
+    {
+      "refs": ["X1"], "location": "both", "status": "recorded",
+      "role": "ABM8-272-T3 无源 12 MHz 晶体，给时钟系统提供频率参考",
+      "targets": "1 脚至 U3.20 XIN，3 脚经 R5 至 U3.21 XOUT，2/4 接地",
+      "basis": "H §2.3 图 8，S Crystal",
+      "layout": "缩短晶体网络，限制寄生与外部快速边沿耦合",
+      "verify": "核负载、ESR、驱动电平及温度和供电角点下起振时间"
+    },
+    {
+      "refs": ["C2", "C3"], "location": "both", "status": "recorded",
+      "role": "晶体两端的 15 pF 负载电容",
+      "targets": "C2 在 X1.1 与地之间，C3 在 X1.3 与地之间，C3 位于 R5 的晶体侧",
+      "basis": "H §2.3，S Crystal",
+      "layout": "两侧保持短支路并核实各自地返回，控制附加寄生",
+      "verify": "核两端对应关系和两电容串联等效 7.5 pF 叠加寄生后的负载，另查频率与启动"
+    },
+    {
+      "refs": ["R5"], "location": "both", "status": "recorded",
+      "role": "本板 IOVDD 为 3.3 V 时的 1 kΩ 晶体驱动串阻",
+      "targets": "U3.21 XOUT 经 R5 至 X1.3 和 C3.1",
+      "basis": "H §2.3、§2.3.1，S Crystal",
+      "layout": "放在振荡器局部支路，保持晶体侧负载连接",
+      "verify": "核阻值、晶体驱动与起振余量，改变晶体型号或 IOVDD 时重新验证"
+    },
+    {
+      "refs": ["J3"], "location": "both", "status": "recorded",
+      "role": "GPIO0–15 和 3.3 V 引出排针",
+      "targets": "2 脚为 +3V3，4–34 的偶数脚为 GPIO，奇数脚和 36 脚接地",
+      "basis": "H §2.4.2，S IOs",
+      "layout": "核对配对方向、机械间距和信号相邻回流",
+      "verify": "逐脚核板端与外部线束，检查外接负载和倒灌条件"
+    },
+    {
+      "refs": ["J4"], "location": "both", "status": "recorded",
+      "role": "GPIO16–29、模拟复用脚和调试入口",
+      "targets": "1–27 的奇数脚从 GPIO29 至 GPIO16，29/31/33 为 RUN、SWD、SWCLK，偶数和 35 脚接地",
+      "basis": "H §2.4.2，S IOs",
+      "layout": "保留调试工具空间，关注模拟输入与快速信号耦合",
+      "verify": "逐脚核方向，检查复位、调试通路和模拟源条件"
+    },
+    {
+      "refs": ["MH1", "MH2", "MH3", "MH4"], "location": "both", "status": "recorded",
+      "role": "四处机械安装孔，原生设计不进 BOM",
+      "targets": "MH1–MH4 各自的 NPTH 孔位，标称孔径 2.75 mm",
+      "basis": "S 安装孔符号和 in_bom=no，P 的机械封装",
+      "layout": "逐孔检查定位、紧固件接触范围和铜避让",
+      "verify": "核实际钻孔与非金属化属性，对照结构件和制造钻孔文件"
+    },
+    {
+      "refs": ["PCB1", "SBREV1", "VARIANT1"], "location": "sch", "status": "recorded",
+      "role": "原理图上的 PCB 修订、装配修订和变体说明",
+      "targets": "PCB1 为 R3，SBREV1 为 S1，VARIANT1 标识 RP2040 Minimal",
+      "basis": "S 标题栏和 on_board=no，H 图 11",
+      "layout": "无布线职责，禁止因说明对象缺封装而新增实体",
+      "verify": "核同步属性与工程修订，单独解释原理图告警及 BOM 中的说明行"
+    }
+  ]
+}

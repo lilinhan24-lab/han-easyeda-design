@@ -1,0 +1,3 @@
+# Keep reference fixtures and scripts byte-identical to the installed skill.
+skills/han-easyeda-design/** -text
+*.png binary

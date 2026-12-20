@@ -1,0 +1,18 @@
+{
+  "signal": "single_ended_dc",
+  "input_v": [0.25, 0.95],
+  "output_v": [1.0, 3.8],
+  "supply_v": 5,
+  "source_ohm": [0, 5000],
+  "load_ohm": 100000,
+  "load_pf": 20,
+  "temperature_c": 25,
+  "max_dc_error_mv": 20,
+  "pass_hz": 400,
+  "max_pass_db": 0.5,
+  "stop_hz": 10000,
+  "stop_end_hz": 100000,
+  "min_stop_db": 35,
+  "max_overshoot_pct": 8,
+  "settle_1pct_ms": 1.5
+}

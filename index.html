@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="用 Codex 和嘉立创 EDA 专业版 CLI 设计原理图与双层、四层 PCB。查看 N647 和 STM32 两块板的工程视图、改线前后对照与调用示例。">
+<title>han-easyeda-design · 原理图与 PCB 设计</title>
+<style>
+:root {
+  --bg:#191b1b;--sheet:#232625;--ink:#f5f6f1;--note:#bdc2bc;--sage:#b2cfb0;--dark:#101311;
+  --mat:#000;--paper:#e0e4dc;--hint:#474e48;--soft:#333835;
+  --pad:clamp(18px,3.6vw,64px);--small:clamp(14px,1.1vw,16px);
+  --body:clamp(16px,1.3vw,20px);--lead:clamp(20px,1.8vw,28px);
+  --head:clamp(30px,3.6vw,58px);--title:clamp(40px,5.6vw,95px);
+  --gap:clamp(68px,9vw,152px);--speed:180ms;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);font-size:var(--body);line-height:1.7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body,h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+body:has(dialog[open]){overflow:hidden}
+a,button{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation;cursor:pointer}
+button{background:none;border:0;padding:0}
+button,a{transition:background-color var(--speed),color var(--speed),transform var(--speed)}
+button:active,.action:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{font-weight:600;line-height:1.19;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:var(--title)}h2{font-size:var(--head)}h3{font-size:var(--lead)}
+strong{font-weight:600}
+::selection{background:var(--sage);color:var(--dark)}
+.wrap{width:min(100% - var(--pad)*2,1570px);margin-inline:auto}
+.row,.menu,.logo,.action,.controls,.toolbar,.credits{display:flex;align-items:center}
+.row,.toolbar,.credits{justify-content:space-between;gap:18px}
+.menu{gap:clamp(16px,3vw,48px);font-size:var(--small)}
+.menu a,.credits a{padding-block:12px}
+.menu a:hover,.credits a:hover{color:var(--sage);text-decoration:underline;text-underline-offset:6px}
+.logo{font-size:clamp(18px,1.6vw,26px);letter-spacing:-.035em;font-weight:600;gap:12px}
+.logo svg{width:32px;height:32px;color:var(--sage)}
+.top{min-height:82px}
+.intro{display:grid;grid-template-columns:5fr 7fr;gap:3vw;align-items:center;padding-block:clamp(48px,6vw,100px) clamp(36px,5vw,88px)}
+.intro p{max-width:26em;margin-top:30px;text-wrap:pretty;font-size:clamp(18px,1.45vw,24px)}
+.action{width:fit-content;background:var(--sage);color:var(--dark);padding:13px 22px;gap:24px;font-weight:600;min-height:48px}
+.action:hover{background:var(--ink)}
+.action svg,.open svg{width:20px;height:20px}
+.intro .action{margin-top:34px}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--mat);aspect-ratio:1.32;display:grid;align-items:center}
+.hero img{width:100%;transform:scale(1.36);transform-origin:50% 61%}
+.hero figcaption{position:absolute;bottom:0;left:0;right:0;padding:16px 22px;color:var(--note);font-size:var(--small);display:flex;justify-content:space-between;gap:10px}
+.hero figcaption strong{color:var(--ink)}
+.gallery{padding-bottom:var(--gap)}
+.gallery h2{font-size:var(--lead);letter-spacing:-.02em}
+.controls{gap:4px;flex-wrap:wrap}
+.controls button,.open,.zoom-tools button{padding:11px 18px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:var(--small);font-weight:500}
+.controls button:hover,.open:hover,.zoom-tools button:hover{background:var(--soft)}
+.controls button[aria-pressed="true"]{background:var(--sage);color:var(--dark);font-weight:600}
+.controls button:disabled{cursor:default;opacity:.5}
+.gallery .row{margin-bottom:20px}
+.viewer{background:var(--sheet);padding:clamp(12px,1.5vw,24px)}
+.toolbar{margin-bottom:16px;flex-wrap:wrap}
+.gallery-grid,.proof-grid,.steps,.start{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(25px,4vw,80px)}
+.gallery-grid{gap:clamp(26px,3vw,54px);align-items:center}
+.sheets{margin:0 0 14px}
+.sheets button{padding:8px 14px}
+.art{display:grid;place-items:center;width:100%;cursor:zoom-in;overflow:hidden;aspect-ratio:1.5;background:var(--mat)}
+.art img{width:100%;height:100%;min-height:0;object-fit:contain;transition:transform .35s ease}
+.art[data-mode="sch"]{background:#fff}
+.art[data-mode="3d"] img{transform:scale(1.16)}
+.art[data-mode="pcb"] img{transform:scale(1.28)}
+.art[data-mode="pcb"][data-board="stm"] img{transform:scale(1.45)}
+.view-meta{font-size:var(--small);color:var(--note);margin-top:10px}
+.facts{padding-right:clamp(0px,2vw,36px)}
+.facts h3{font-size:clamp(25px,2.6vw,46px)}
+.facts p{margin-top:20px}
+.facts dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:32px}
+.facts dt{color:var(--note);font-size:var(--small)}
+.facts dd{font-size:var(--lead);font-weight:500;font-variant-numeric:tabular-nums}
+.facts .caution{color:var(--note);font-size:var(--small)}
+.proof{padding-block:var(--gap);background:var(--paper);color:var(--dark)}
+.proof-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;gap:clamp(35px,7vw,120px)}
+.sticky{position:sticky;top:6vh}
+.proof figure{max-width:min(100%,78vh);margin-left:auto}
+.proof .controls{margin-top:20px}
+.proof .controls button{color:var(--dark)}
+.proof .controls button[aria-pressed="true"]{background:var(--dark);color:var(--ink)}
+.proof .controls button:not([aria-pressed="true"]):hover{background:#cbd2c8}
+.proof .art{aspect-ratio:1}
+.proof .art img{height:auto}
+.proof h2{margin-bottom:32px}
+.proof p+p{margin-top:20px}
+.proof .outcome{margin-top:36px;font-size:var(--lead);font-weight:600;line-height:1.5}
+.proof figcaption,.legend{color:var(--hint);font-size:var(--small);margin-top:14px}
+.legend{display:flex;gap:9px 20px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:15px;height:15px;background:var(--swatch)}
+.proof small{display:block;font-size:var(--small);margin-top:26px;color:var(--hint)}
+.assembly,.process,.get{padding-top:var(--gap)}
+.assembly>p{max-width:44em;margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,36px);margin-top:38px}
+.pair .art{aspect-ratio:1.62}
+.pair img{transform:scale(1.29)}
+.pair figcaption{margin-top:14px}
+.pair figcaption span{display:block;color:var(--note);font-size:var(--small);margin-top:5px}
+.aside{display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:center;margin-top:48px}
+.aside .art{aspect-ratio:2.11}
+.aside p{margin-top:16px;max-width:34em}
+.steps{grid-template-columns:5fr 7fr}
+.steps header p{margin-top:22px;color:var(--note)}
+.steps ol{list-style:none;padding:0;display:grid;gap:32px}
+.steps li{max-width:42em}
+.steps h3{margin-bottom:12px}
+.get{padding-bottom:var(--gap)}
+.start{grid-template-columns:5fr 7fr;background:var(--sheet);padding:clamp(22px,4vw,72px)}
+.start h2{margin-bottom:28px}
+.start p+p{margin-top:16px}.start strong{overflow-wrap:anywhere}
+.start .controls{margin-bottom:18px}
+.start .controls button{padding-inline:12px}
+.sample{padding:24px;background:var(--dark);word-break:break-word;user-select:text;white-space:pre-wrap}
+.copybar{margin-top:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.copybar button{flex-shrink:0}
+.status,.details{font-size:var(--small);color:var(--note)}
+.details{margin-top:18px}
+.details code{color:var(--ink);overflow-wrap:anywhere;font-family:inherit}
+.credits{padding-bottom:34px;font-size:var(--small);color:var(--note);flex-wrap:wrap}
+dialog{background:var(--bg);color:var(--ink);padding:0;border:none;width:98vw;max-width:none;max-height:98dvh;overflow:hidden}
+dialog::backdrop{background:#000e}
+.zoom-tools{gap:4px;display:flex;align-items:center;padding:6px;flex-wrap:wrap}
+.zoom-tools span{flex:1;padding-left:10px;font-size:var(--small)}
+.zoom-tools button{padding-inline:16px}
+.zoom-body{overflow:auto;height:calc(96dvh - 80px);background:var(--mat);overscroll-behavior:contain}
+.zoom-body img{max-width:none;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.zoom-body.large img{cursor:zoom-out}
+body:not(.ready) .js{display:none}
+[hidden]{display:none!important}
+noscript img{width:100%;max-height:480px;object-fit:contain;margin-block:10px}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enter{from{opacity:.18;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .intro h1,.intro p,.intro .action,.hero,.reveal{animation:enter .52s ease-out backwards}
+ .intro p{animation-delay:70ms}.intro .action{animation-delay:110ms}.hero{animation-delay:90ms}
+ .proof .art img:not([hidden]){animation:ink .24s ease-out}
+ @keyframes ink{from{opacity:.75}to{opacity:1}}
+}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+ .hero img{animation:drift 14s ease-in-out infinite alternate}
+ @keyframes drift{from{transform:scale(1.31)}to{transform:scale(1.38)}}
+}
+@media(max-width:1000px){
+ .intro{grid-template-columns:1fr 1.25fr;gap:22px}
+ .hero{aspect-ratio:1.1}
+ .hero figcaption{padding:14px}
+ .hero figcaption span{display:none}
+ .gallery-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+ .facts dl{margin-top:16px;gap:10px}
+ .facts p{margin-top:14px}
+ .facts dd{font-size:var(--body)}
+ .proof-grid{grid-template-columns:1fr 1.05fr;gap:28px}
+ .proof .controls button{padding-inline:12px}
+ .steps,.start{grid-template-columns:4fr 6fr}
+ .controls button,.open{padding:10px 12px}
+}
+@media(max-width:760px){
+ .top{min-height:66px}
+ .menu a:nth-child(2),.menu a:nth-child(3){display:none}
+ .menu{gap:14px}.logo{gap:8px}.logo svg{width:25px}
+ .intro,.gallery-grid,.proof-grid,.steps,.start,.aside{grid-template-columns:1fr}
+ .intro{padding-block:40px;gap:36px}
+ .intro p{margin-top:20px}
+ .intro .action{margin-top:24px}
+ .hero{aspect-ratio:1.4}
+ .hero img{transform:scale(1.29);transform-origin:50% 69%}
+ .hero figcaption{padding:9px 14px;font-size:14px}
+ .hero figcaption span{display:inline}
+ .gallery .row{align-items:flex-start;flex-direction:column;gap:18px}
+ .toolbar{gap:6px;margin-bottom:12px}
+ .controls{gap:2px}
+ .controls button,.open,.sheets button{padding:8px 10px}
+ .viewer{padding:12px;margin-inline:-6px}
+ .open span{display:none}
+ .art{aspect-ratio:1.26}
+ .art[data-mode="3d"] img{transform:scale(1.3)}
+ .art[data-mode="pcb"] img{transform:scale(1.5)}
+ .art[data-mode="pcb"][data-board="stm"] img{transform:scale(1.7)}
+ .facts{padding:0 4px 12px}
+ .facts dl{gap:14px}
+ .sticky{position:static}
+ .proof figure{max-width:100%;margin:0}
+ .proof h2{margin-bottom:24px}
+ .proof .outcome{margin-top:24px}
+ .legend{gap:8px 14px}
+ .pair{grid-template-columns:1fr;gap:32px}
+ .aside{gap:22px;margin-top:36px}
+ .steps ol{gap:26px}
+ .start{padding:22px 16px;gap:28px}
+ .sample{padding:16px}
+ .start .controls button{padding-inline:9px}
+ .zoom-tools span{flex-basis:100%;padding:4px}
+ .zoom-body{height:calc(94dvh - 104px)}
+ .credits{gap:4px}
+}
+@media(max-width:390px){.menu a:first-child,.hero figcaption span{display:none}.sheets button{padding-inline:7px}.open{padding-inline:7px}.controls button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="home">
+<header class="top wrap row">
+  <a href="#home" class="logo"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 29V9M6 21l9-9h7M16 28l8-8h7M31 20v9"/><circle cx="5" cy="6" r="3.5"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="13.5" cy="30" r="3.5"/></svg>han-easyeda-design</a>
+  <nav class="menu" aria-label="章节"><a href="#boards">看图纸</a><a href="#review">改线对照</a><a href="#method">设计流程</a><a href="#try">开始使用</a></nav>
+</header>
+<main>
+  <div class="intro wrap">
+    <div>
+      <h1>从原理图<br>到 PCB</h1>
+      <p>这款 Codex Skill 通过嘉立创 EDA 专业版内置 CLI 绘制原理图，完成双层或四层板的布局布线，再重开工程逐项复核。</p>
+      <a class="action" href="#boards">查看两块板的图纸<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <figure class="hero"><img src="docs/images/n647-3d.png" alt="N647 × IMX335 蓝色四层扩展板的斜视图"><figcaption><strong>N647 × IMX335</strong><span>四层板 · 3D 预览</span></figcaption></figure>
+  </div>
+  <section id="boards" class="gallery wrap">
+    <div class="row"><h2>工程图纸</h2>
+      <div class="controls js" role="group" aria-label="切换板卡" id="boardsPick">
+        <button data-value="n" aria-pressed="true">N647 扩展板</button>
+        <button data-value="stm" aria-pressed="false">STM32 最小系统板</button>
+      </div>
+    </div>
+    <div class="viewer" data-ui>
+      <div class="toolbar js">
+        <div class="controls" id="modePick" role="group" aria-label="切换图纸">
+          <button data-value="sch" aria-pressed="false">原理图</button>
+          <button data-value="pcb" aria-pressed="true">PCB</button>
+          <button data-value="3d" aria-pressed="false">3D 预览</button>
+        </div>
+        <button class="open" id="enlarge" aria-label="放大当前图纸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg><span>放大图纸</span></button>
+      </div>
+      <div class="controls sheets" role="group" id="pagePick" aria-label="N647 图页" hidden>
+        <button data-value="0" aria-pressed="true">核心板</button>
+        <button data-value="1" aria-pressed="false">电源</button>
+        <button data-value="2" aria-pressed="false">控制</button>
+        <button data-value="3" aria-pressed="false">相机与调试</button>
+      </div>
+      <div class="gallery-grid">
+        <figure>
+          <button class="art" id="drawing" data-mode="pcb" data-board="n" aria-label="放大当前图纸">
+            <img data-key="n-pcb" src="docs/images/n647-pcb.png" alt="N647 四层 PCB 顶视图">
+            <img hidden data-key="n-3d" src="docs/images/n647-3d.png" alt="N647 视觉扩展板 3D 预览">
+            <img hidden data-key="n-sch0" src="docs/images/n647-core.png" alt="N647 原理图 · 核心板接口">
+            <img hidden data-key="n-sch1" src="docs/images/n647-power.png" alt="N647 原理图 · 电源">
+            <img hidden data-key="n-sch2" src="docs/images/n647-control.png" alt="N647 原理图 · 控制">
+            <img hidden data-key="n-sch3" src="docs/images/n647-camera.png" alt="N647 原理图 · 相机与调试">
+            <img hidden data-key="stm-pcb" src="docs/images/stm32-pcb.png" alt="STM32F030 双层 PCB 顶视图">
+            <img hidden data-key="stm-3d" src="docs/images/stm32-3d.png" alt="STM32F030 最小系统板 3D 预览">
+            <img hidden data-key="stm-sch" src="docs/images/stm32-sch.png" alt="STM32F030 最小系统板原理图">
+          </button>
+          <figcaption class="view-meta" id="viewName" aria-live="polite">N647 四层 PCB 顶视图</figcaption>
+        </figure>
+        <div class="facts" id="nInfo">
+          <h3>N647 × IMX335</h3>
+          <p>把核心板、电源、控制、相机与调试电路分到四页。转板时逐脚核对，316 个编号引脚中有 182 个连接端点，另有 134 个按设计空接。</p>
+          <dl><div><dt>板框尺寸</dt><dd>65 × 50 mm</dd></div><div><dt>位号</dt><dd>50 个</dd></div><div><dt>有效网络</dt><dd>38 个</dd></div><div><dt>PCB 违规 / 飞线</dt><dd>0 / 0</dd></div></dl>
+          <p class="caution">R1 设计评审版。钢网、物理叠层和实物配合待确认。</p>
+        </div>
+        <div class="facts" id="stmInfo" hidden>
+          <h3>STM32F030F4P6</h3>
+          <p>从空白页绘制双层最小系统板。固定三组排针，按功能分区放置其余十个器件。用编辑器读回的焊盘规划 42 条路径，顶底两面铺地铜。</p>
+          <dl><div><dt>板框尺寸</dt><dd>27.94 × 39.37 mm</dd></div><div><dt>位号</dt><dd>13 个</dd></div><div><dt>接地过孔</dt><dd>9 个</dd></div><div><dt>PCB 违规 / 飞线</dt><dd>0 / 0</dd></div></dl>
+          <p class="caution">Rev A。外接稳压 3.3 V，使用内部时钟，未制板上电。</p>
+        </div>
+      </div>
+    </div>
+    <noscript>当前显示静态图集。启用 JavaScript 后可以切换图纸并放大查看。<img src="docs/images/n647-camera.png" alt="相机与调试页"><img src="docs/images/stm32-3d.png" alt="STM32 最小系统板"></noscript>
+  </section>
+  <section id="review" class="proof">
+    <div class="wrap proof-grid">
+      <div class="sticky">
+        <h2>DRC 是 0，<br>为什么还改线？</h2>
+        <p>STM32 的三版 PCB 都没有违规和飞线。但把顶层的两条调试信号按线宽投影到底层地铜上，三个通孔附近出现了缺口。</p>
+        <p>SWCLK 经过 J2.2 旁边，SWDIO 经过 J2.1 和 J3.5 旁边。孔周围留出的绝缘间隙，刚好伸到走线下方。</p>
+        <p class="outcome">改了 11 段线，重新铺铜。<br>复查 4 条路径，缺口从 3 处降到 0 处。</p>
+        <small>图中只检查所选走线的参考铜覆盖，并排除了自身端点的避让范围。信号质量仍需仿真或测量。</small>
+      </div>
+      <figure>
+        <button class="art" aria-label="放大 SWD 参考铜投影图">
+          <img id="before" src="docs/images/swd-before.svg" alt="双面铺铜后，红色标记了三处参考铜缺口">
+          <img id="after" hidden src="docs/images/swd-after.svg" alt="Rev A 改线后，四条路径未再检出缺口">
+        </button>
+        <div class="controls js" id="compare" role="group" aria-label="对比改线前后"><button data-value="before" aria-pressed="true">改线前 · 3 处</button><button data-value="after" aria-pressed="false">改线后 · 0 处</button></div>
+        <div class="legend"><span><i style="--swatch:#25484e"></i>底层地铜</span><span><i style="--swatch:#dcfaff"></i>SWCLK</span><span><i style="--swatch:#f7c65b"></i>SWDIO</span><span><i style="--swatch:#ff5e51"></i>缺口</span></div>
+        <figcaption aria-live="polite" id="gapResult">改线前，三处缺口的面积分别约为 0.0764、0.3318、0.1343 mm²。</figcaption>
+        <noscript><img src="docs/images/swd-after.svg" alt="改线后，缺口为零"></noscript>
+      </figure>
+    </div>
+  </section>
+  <section id="assembly" class="assembly wrap">
+    <h2>端子接对了，线从哪儿插？</h2>
+    <p>N647 的电源端子 JPOWER 在原理图里连接正确。打开 3D 预览，从板内向外看，才发现进线口朝着板中央。</p>
+    <div class="pair">
+      <figure><button class="art"><img src="docs/images/n647-inward.png" alt="从板内看向初版 JPOWER 端子的进线口"></button><figcaption>调整前，进线口朝板内。<span>从板中央看向端子，能直接看到两个进线孔。</span></figcaption></figure>
+      <figure><button class="art"><img src="docs/images/n647-terminal.png" alt="从板外看调整后的 JPOWER 端子"></button><figcaption>旋转 180° 后，进线口朝右侧板边。<span>改从板外观察，核对了开口方向、相邻走线和极性丝印。</span></figcaption></figure>
+    </div>
+    <div class="aside">
+      <button class="art"><img src="docs/images/n647-jcam.png" alt="JCAM 相机排线座的 3D 装配特写"></button>
+      <div><h3>排线座的钢网还要再核对</h3><p>JCAM 的 24 个铜盘已核对。原始钢网的 22 个信号开口宽 0.30 mm，辅助稿宽 0.25 mm，最终选用哪一版还要与贴装方确认。</p><p>另外，重开工程后，目标介质厚度没有完整保留。修订副本已有离线比对记录，仍需重新导入并和板厂核定物理叠层。</p></div>
+    </div>
+  </section>
+  <section class="process wrap" id="method">
+    <div class="steps">
+      <header><h2>画板之前，<br>先做三轮审核</h2><p>每轮留下具体的位号、依据和待确认项。<br>换料或改线后，复查受影响的部分。</p></header>
+      <ol>
+        <li><h3>第一轮看连接</h3><p>根据器件手册和接口要求，独立列出预期连接。STM32 初稿里，符号方向和栅格问题让五组网络误并。修正后核对了 63 个端点，才转入 PCB。</p></li>
+        <li><h3>第二轮看工作条件</h3><p>结合输入范围、负载和温度，检查器件应力、时序、稳定性和余量。标出需要计算、仿真或实测的项目。</p></li>
+        <li><h3>第三轮看成本和装配</h3><p>按打样数量核对料号、起订量和替代方案，试摆关键器件，确认封装、插拔空间与走线通道。</p></li>
+        <li><h3>转板后看真实铜层</h3><p>先固定结构件，按功能与回流路径布局，再用真实焊盘布线。双层板按本项目约定双面铺铜。四层板分别检查信号参考层、实际层叠和换层回流。</p></li>
+        <li><h3>保存重开后再交付</h3><p>对照两侧网表、DRC、飞线、3D 视图和制造文件。报告中分别注明已完成的检查、仍有差异的文件和需要上板验证的指标。</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="try" class="wrap get">
+    <div class="start">
+      <div>
+        <h2>在 Codex 中试用</h2>
+        <p>把完整包内的 <strong>skills/han-easyeda-design</strong> 文件夹复制到目标项目的 <strong>.agents/skills/</strong> 下。在 Codex 中打开项目，输入 $ 选择同名 Skill。</p>
+        <p class="details">画板环境为 Windows、嘉立创 EDA 专业版内置 CLI、Python 3.10+ 和 Shapely 2.x。单文件展示页只供浏览，安装需要完整包。</p>
+      </div>
+      <div>
+        <div class="controls js" id="promptPick" role="group" aria-label="选择示例请求"><button data-value="audit" aria-pressed="true">只读审图</button><button data-value="create" aria-pressed="false">新建双层板</button></div>
+        <p id="audit" class="sample">$han-easyeda-design 请只读审核我附上的原理图。按电气功能、性能与可靠性、成本与可制造性分三轮检查。每个问题给出位号、依据、影响和建议。标出转 PCB 前要确认的事项，缺少的资料单独列出，不修改工程。</p>
+        <p id="create" hidden class="sample">$han-easyeda-design 请通过嘉立创 EDA 专业版内置 CLI，在独立新工程里画一块 STM32F030F4P6 双层最小系统板。外接稳压 3.3 V，使用内部时钟，保留 SWD、复位和引出排针。三轮审图后转 PCB，布局布线并双面铺铜。请分阶段展示，保存重开后检查 DRC、飞线、SWD 参考铜和 3D 装配，交付可编辑工程、导出图和未验证项。保留已有工程。</p>
+        <p class="details" id="promptNote">请附上原理图、网表和已知约束。此请求仅审图。</p>
+        <div class="copybar js"><button id="copy" class="action">复制调用指令</button><span role="status" class="status" id="copyResult"></span></div>
+      </div>
+    </div>
+    <p class="details">案例源自嘉立创 EDA 专业版 4.1.128。通用执行器面向空白单页新板，多页和已有工程通过 CLI 分阶段处理。两块板均未完成样机验证。页面展示归档视图，切换图纸不会连接编辑器。</p>
+  </section>
+</main>
+<footer class="wrap credits"><span>han · han-easyeda-design</span><span>2026 年 12 月 · 个人项目</span><a href="#home">回到顶部 ↑</a></footer>
+<dialog id="zoom" aria-label="放大视图">
+  <div class="zoom-tools"><span id="zoomName"></span><button id="minus" aria-label="缩小">−</button><button id="fit">适应窗口</button><button id="plus" aria-label="放大">＋</button><button id="closeZoom" autofocus>关闭</button></div>
+  <div id="zoomBody" class="zoom-body" tabindex="0"><img id="zoomImage" alt="当前图纸"></div>
+</dialog>
+<script>
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const state={boardsPick:'n',modePick:'pcb',pagePick:'0',compare:'before',promptPick:'audit'};
+  function change(group,val){
+    state[group]=val;
+    for(const b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.value===val));
+    if(group==='compare'){
+      $('before').hidden=val!=='before';$('after').hidden=val!=='after';
+      $('gapResult').textContent=val==='before'?'改线前，三处缺口的面积分别约为 0.0764、0.3318、0.1343 mm²。':'改线后，在同一片 12.8 × 12.8 mm 区域内，三处缺口均已消除。';
+    }else if(group==='promptPick'){
+      $('audit').hidden=val!=='audit';$('create').hidden=val!=='create';
+      $('promptNote').textContent=val==='audit'?'请附上原理图、网表和已知约束。此请求仅审图。':'在 Codex 里发送后，在线模式会在当前工作区新建工程。请先确认目标工作区。';
+      $('copyResult').textContent='';
+    }else{
+      const {boardsPick:board,modePick:mode,pagePick:page}=state;
+      const paged=board==='n'&&mode==='sch';
+      $('pagePick').hidden=!paged;
+      $('drawing').dataset.mode=mode;
+      $('drawing').dataset.board=board;
+      const key=board+'-'+mode+(paged?page:'');
+      for(const im of $('drawing').querySelectorAll('img')){
+        im.hidden=im.dataset.key!==key;
+        if(!im.hidden)$('viewName').textContent=im.alt+(paged?'（'+(Number(page)+1)+' / 4）':'');
+      }
+      $('nInfo').hidden=board!=='n';$('stmInfo').hidden=board==='n';
+    }
+  }
+  for(const group of Object.keys(state)){
+    const buttons=[...$(group).querySelectorAll('button')];
+    buttons.forEach((b,i)=>{
+      b.addEventListener('click',()=>change(group,b.dataset.value));
+      b.addEventListener('keydown',e=>{
+        if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+        e.preventDefault();const next=buttons[(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length];
+        next.focus();next.click();
+      });
+    });
+  }
+  const dlg=$('zoom'),img=$('zoomImage'),view=$('zoomBody');
+  let level=1;
+  function scale(next,x=view.clientWidth/2,y=view.clientHeight/2){
+    const last=level;level=Math.max(1,Math.min(6,next));
+    const u=(view.scrollLeft+x)/last,v=(view.scrollTop+y)/last;
+    img.style.width=img.style.height=(level*100)+'%';
+    view.scrollLeft=u*level-x;view.scrollTop=v*level-y;
+    view.classList.toggle('large',level>1);
+    $('fit').textContent=level===1?'适应窗口':Math.round(level*100)+'% · 还原';
+    $('minus').disabled=level===1;$('plus').disabled=level===6;
+  }
+  function magnify(el){
+    const current=el.querySelector('img:not([hidden])');
+    img.src=current.src;img.alt=$('zoomName').textContent=current.alt;
+    dlg.showModal();scale(1);view.scrollTo(0,0);
+  }
+  document.querySelectorAll('button.art').forEach(el=>el.onclick=()=>magnify(el));
+  $('enlarge').onclick=()=>magnify($('drawing'));
+  $('closeZoom').onclick=()=>dlg.close();
+  $('plus').onclick=()=>scale(level+.5);$('minus').onclick=()=>scale(level-.5);$('fit').onclick=()=>scale(1);
+  img.onclick=e=>{const r=view.getBoundingClientRect();scale(level>1?1:2.5,e.clientX-r.left,e.clientY-r.top)};
+  dlg.onkeydown=e=>{if(e.key==='+'||e.key==='=')scale(level+.5);if(e.key==='-')scale(level-.5);if(e.key==='0')scale(1)};
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  $('copy').onclick=async()=>{
+    const source=$(state.promptPick),response=$('copyResult');
+    let ok=false;
+    try{await navigator.clipboard.writeText(source.textContent);ok=true}catch{
+      const selection=window.getSelection(),range=document.createRange();
+      range.selectNodeContents(source);selection.removeAllRanges();selection.addRange(range);
+      try{ok=document.execCommand('copy')}catch{}
+      if(ok)selection.removeAllRanges();
+    }
+    response.textContent=ok?'已复制，可粘贴到 Codex。':'已选中，请使用系统复制命令。';
+  };
+  document.body.classList.add('ready');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const reveal=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){
+        entry.target.classList.add('reveal');reveal.unobserve(entry.target);
+      }
+    },{rootMargin:'0px 0px 80px'});
+    document.querySelectorAll('.viewer,.proof figure,.assembly h2,.pair figure,.aside,.steps li,.start').forEach(el=>reveal.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

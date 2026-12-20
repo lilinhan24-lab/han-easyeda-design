@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+*.log
+*.epru
+*.epro2
+*.mp4
+*.mkv
+*.zip

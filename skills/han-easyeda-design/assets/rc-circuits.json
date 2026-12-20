@@ -1,0 +1,15 @@
+[
+  {
+    "source":"RC 演示板，输入阻抗、负载、容差、工作电压与保护预算皆为试算假设。仅用于验证算法和引脚映射。",
+    "ports":{"input":["J1.1","VIN"],"output":["J2.1","VOUT"],"return":["J1.2","GND"]},
+    "pins":{"R1":["1","2"],"C1":["2","1"]},
+    "spec":{
+      "kind":"rc_lowpass","ref":"R1","cap_ref":"C1",
+      "candidates_ohm":[680,1000,1500],"tol_pct":1,
+      "candidates_pf":[47000,100000],"effective_factor":[0.9,1.1],"stray_pf":[0,20],
+      "source_ohm":[0,50],"load_ohm":[47000,100000],
+      "cutoff_hz":[1350,1850],"min_dc_gain":0.97,"error_pct":1,"max_settle_us":550,
+      "step_v":3.3,"max_peak_ma":5,"cap_limit_v":5,"max_power_mw":50
+    }
+  }
+]

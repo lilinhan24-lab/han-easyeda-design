@@ -1,0 +1,27 @@
+[
+  {
+    "source":"STM32F030F4P6，DS9773 Rev 5 表 46 的 BOOT0 门限，按 3.0～3.6 V 取保守包络。J1.1 外接驱动、总漏电、时间、温度和余量为演示假设。未验证样机。",
+    "ports":{"signal":["U1.1","BOOT0"],"return":["U1.15","GND"]},
+    "pins":{"R1":["1","2"]},
+    "spec":{
+      "kind":"pull_resistor","ref":"R1","direction":"down",
+      "candidates_ohm":[1000,10000,100000],"tol_pct":1,
+      "rail_v":[3,3.6],"vil_max_v":0.60,"vih_min_v":1.67,"margin_v":0.10,
+      "leakage_ua":5,"driver_level_v":2.5,"driver_ma":2,"node_pf":50,
+      "deadline_us":5,"max_power_mw":50
+    }
+  },
+  {
+    "source":"STM32 板 C1 局部去耦模型。仅核对历史设计料号与网络。负载阶跃、回路寄生量、有效容量和电压预算为演示假设，未从 C14663 曲线或实测取得。",
+    "ports":{"supply":["U1.16","3V3"],"return":["U1.15","GND"]},
+    "pins":{"C1":["1","2"]},
+    "spec":{
+      "kind":"decoupling","refs":["C1"],"step_ma":25,"rise_ns":5,
+      "unserved_ns":100,"max_droop_mv":60,"rail_peak_v":3.6,
+      "candidates":[
+        {"values_pf":[100000],"effective_min_pf":[70000],"voltage_limit_v":[6.3],
+         "bank_esr_max_mohm":25,"loop_inductance_nh":1,"supplier_parts":{"C1":"C14663"}}
+      ]
+    }
+  }
+]

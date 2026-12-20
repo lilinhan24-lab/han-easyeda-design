@@ -1,0 +1,6 @@
+[
+  {"ref":"R1","wd":"1k 0603 basic","footprint":"R0603","max_tol_pct":1,"min_power_mw":50,"min_voltage_v":3.3,
+   "properties":{"JLCPCB Part Class":"Basic Part"}},
+  {"ref":"C1","wd":"100nF 0603 basic","footprint":"C0603","max_tol_pct":10,"min_voltage_v":5,
+   "properties":{"Temperature Coefficient":"X7R","JLCPCB Part Class":"Basic Part"}}
+]

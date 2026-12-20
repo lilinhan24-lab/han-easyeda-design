@@ -1,0 +1,323 @@
+{
+  "scope": "RC-01 · CLI 连通性演示，3.3 V 信号源、高阻负载，无实测或制造放行",
+  "parts": [
+    {
+      "ref": "J1",
+      "code": "C49661",
+      "mpn": "2.54-1*2P母",
+      "footprint": "HDR-TH_2P-P2.54-V-F",
+      "x": 400,
+      "y": 495,
+      "rotation": 0,
+      "mirror": true
+    },
+    {
+      "ref": "R1",
+      "code": "C21190",
+      "mpn": "0603WAF1001T5E",
+      "footprint": "R0603",
+      "x": 530,
+      "y": 500,
+      "rotation": 0,
+      "mirror": false
+    },
+    {
+      "ref": "C1",
+      "code": "C14663",
+      "mpn": "CC0603KRX7R9BB104",
+      "footprint": "C0603",
+      "x": 620,
+      "y": 450,
+      "rotation": 90,
+      "mirror": false
+    },
+    {
+      "ref": "J2",
+      "code": "C49661",
+      "mpn": "2.54-1*2P母",
+      "footprint": "HDR-TH_2P-P2.54-V-F",
+      "x": 740,
+      "y": 495,
+      "rotation": 0,
+      "mirror": false
+    }
+  ],
+  "wires": [
+    {
+      "net": "VIN",
+      "points": [
+        "J1.1",
+        "R1.1"
+      ]
+    },
+    {
+      "net": "VOUT",
+      "points": [
+        "R1.2",
+        [
+          620,
+          500
+        ],
+        "J2.1"
+      ]
+    },
+    {
+      "net": "VOUT",
+      "points": [
+        "C1.2",
+        [
+          620,
+          500
+        ]
+      ],
+      "branch": true
+    },
+    {
+      "net": "GND",
+      "points": [
+        "J1.2",
+        [
+          450,
+          490
+        ],
+        [
+          450,
+          400
+        ],
+        [
+          620,
+          400
+        ],
+        [
+          690,
+          400
+        ],
+        [
+          690,
+          490
+        ],
+        "J2.2"
+      ]
+    },
+    {
+      "net": "GND",
+      "points": [
+        "C1.1",
+        [
+          620,
+          400
+        ]
+      ],
+      "branch": true
+    }
+  ],
+  "view": [
+    300,
+    850,
+    330,
+    600
+  ],
+  "rules": {
+    "scope": "RC-01, 4 parts, 8 numbered endpoints",
+    "source": "RC-01 design intent: J1 pin 1 via series R1 to J2 pin 1, shunt C1 pad 2 at output, pad 1 and both pin 2 returns grounded",
+    "groups": {
+      "VIN": {
+        "required": [
+          "J1.1",
+          "R1.1"
+        ]
+      },
+      "VOUT": {
+        "required": [
+          "R1.2",
+          "C1.2",
+          "J2.1"
+        ]
+      },
+      "GND": {
+        "required": [
+          "C1.1",
+          "J1.2",
+          "J2.2"
+        ]
+      }
+    },
+    "parts": {
+      "R1": {
+        "Value": "1kΩ"
+      },
+      "C1": {
+        "Value": "100nF"
+      }
+    }
+  },
+  "pcb": {
+    "layers": 2,
+    "outline": [
+      [
+        0,
+        30
+      ],
+      [
+        900,
+        30
+      ],
+      [
+        900,
+        470
+      ],
+      [
+        0,
+        470
+      ]
+    ],
+    "outlineWidth": 8,
+    "placements": {
+      "J1": [
+        125,
+        250,
+        270
+      ],
+      "J2": [
+        775,
+        250,
+        270
+      ],
+      "R1": [
+        350,
+        300,
+        0
+      ],
+      "C1": [
+        550,
+        272.4,
+        90
+      ]
+    },
+    "routes": [
+      {
+        "net": "VIN",
+        "layer": 1,
+        "width": 12,
+        "points": [
+          "J1.1",
+          "R1.1"
+        ]
+      },
+      {
+        "net": "VOUT",
+        "layer": 1,
+        "width": 12,
+        "points": [
+          "R1.2",
+          "C1.2",
+          "J2.1"
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "width": 16,
+        "points": [
+          "C1.1",
+          [
+            550,
+            190
+          ]
+        ]
+      }
+    ],
+    "vias": [
+      {
+        "net": "GND",
+        "x": 550,
+        "y": 190,
+        "hole": 13,
+        "diameter": 26
+      }
+    ],
+    "pours": [
+      {
+        "net": "GND",
+        "layer": 2,
+        "polygon": [
+          [
+            20,
+            50
+          ],
+          [
+            880,
+            50
+          ],
+          [
+            880,
+            450
+          ],
+          [
+            20,
+            450
+          ]
+        ]
+      },
+      {
+        "net": "GND",
+        "layer": 1,
+        "polygon": [
+          [
+            20,
+            50
+          ],
+          [
+            880,
+            50
+          ],
+          [
+            880,
+            450
+          ],
+          [
+            20,
+            450
+          ]
+        ]
+      }
+    ],
+    "labels": [
+      {
+        "x": 125,
+        "y": 405,
+        "text": "IN",
+        "size": 32,
+        "stroke": 6
+      },
+      {
+        "x": 775,
+        "y": 405,
+        "text": "OUT",
+        "size": 32,
+        "stroke": 6
+      },
+      {
+        "x": 125,
+        "y": 95,
+        "text": "GND",
+        "size": 32,
+        "stroke": 6
+      },
+      {
+        "x": 775,
+        "y": 95,
+        "text": "GND",
+        "size": 32,
+        "stroke": 6
+      },
+      {
+        "x": 450,
+        "y": 95,
+        "text": "HAN  RC-01  2L",
+        "size": 32,
+        "stroke": 6
+      }
+    ]
+  }
+}

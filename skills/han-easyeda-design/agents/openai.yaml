@@ -1,0 +1,4 @@
+interface:
+  display_name: "han-easyeda-design"
+  short_description: "从需求推导拓扑，用嘉立创 CLI 画原理图和双层或四层 PCB，按需仿真"
+  default_prompt: "使用 $han-easyeda-design，从我的需求和器件资料推导电路架构，核算关键器件与接口，自动排版绘制原理图并完成三轮审核。按需用嘉立创 CLI 转板、布局布线与导出，提供实际回读证据和待核项。"

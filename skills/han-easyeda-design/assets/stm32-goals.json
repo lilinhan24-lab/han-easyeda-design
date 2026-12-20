@@ -1,0 +1,14 @@
+{
+  "source": "STM32F030F4P6 Rev A 的用途及板级约束，参照 ST DS9773 Rev 5 图 9、13、22 和 AN4325 Rev 2 表 5、6。距离上限、搜索范围、等权比较均为示例项目的选择。",
+  "links": [
+    {"role":"VDD 局部去耦","net":"3V3","pins":["C1.1","U1.16"],"near_weight":15,"max_center_mil":140,"layer":1,"path_weight":1},
+    {"role":"VDD 去耦返回端","net":"GND","pins":["C1.2","U1.15"],"near_weight":5},
+    {"role":"VDDA 局部去耦","net":"3V3","pins":["C3.1","U1.5"],"near_weight":15,"max_center_mil":140,"layer":1,"path_weight":1},
+    {"role":"VDD 储能支路","net":"3V3","pins":["C2.1","U1.16"],"layer":1},
+    {"role":"VDDA 储能支路","net":"3V3","pins":["C4.1","U1.5"],"layer":1},
+    {"role":"复位滤波","net":"NRST","pins":["C5.1","U1.4"],"near_weight":8,"max_center_mil":330,"layer":1,"path_weight":1},
+    {"role":"启动模式下拉","net":"BOOT0","pins":["R1.1","U1.1"],"near_weight":4,"max_center_mil":285,"layer":1,"path_weight":1},
+    {"role":"指示灯串阻","net":"LED_A","pins":["R2.2","D1.1"],"near_weight":5,"layer":1}
+  ],
+  "search":{"rotate":["R1"],"earlier":[["R1","C5"]]}
+}
